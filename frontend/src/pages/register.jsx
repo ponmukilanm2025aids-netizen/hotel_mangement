@@ -7,43 +7,37 @@ function Register(){
     const{register,handleSubmit,formState:{errors}}=useForm({
         resolver:zodResolver(registerschema)
     })
-    function onSubmit1(data){
+    function onSubmit(data){
         console.log(data)
         alert("register succes")
-        navigate("/")
+        navigate("/",{state:data})
     }
     return(
-        <div className="flex justify-center align-center">
+           <div className="min-h-screen flex justify-center items-center px-3 bg-yellow-200">
 
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <div className="bg-blue-200 p-6 rounded-xl shadow-lg w-full">
+            <h1 className="font-bold text-center mb-6 ">Register to your Account</h1>
 
-
-        <form onSubmit={handleSubmit(onSubmit1)}>
-            <div >Register Your Account!</div>
-         <br/>
-        <br/>
-        <label>Enter your name: </label>
-        <input type="name" required placeholder="Enter Your name" name="name"{...register("name")}  />
+        <label className="font-medium  block mb-2 ">Enter your name </label>
+        <input type="name" required placeholder="Enter Your name" name="name"{...register("name")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-2" />
         <p>{errors.name?.message}
         </p>
-        <br></br>
-        <br></br>
-        <label>Enter your email:</label>
-        <input type="email" required placeholder="Enter Your email" name="name"{...register("email")}  />
+        <label className="font-semibold block mb-2">Enter your Email</label>
+        <input type="email" required placeholder="Enter Your email" name="name"{...register("email")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-2" />
         <p>{errors.email?.message}</p>
-        <br/>
-        <br/>
-        <label>Enter your password: </label>
-        <input type ="password" required placeholder="Enter Your Password" name="password" {...register("password")}/>
-        <p>{errors.password?.message}</p>
-        <br></br>
-        <br></br>
-        <label>Enter phone number:</label>
-        <input type ="number" required placeholder="Enter Your number" name="number" {...register("number")}/>
-        <p>{errors.number?.message}</p>
-        <br></br>
-        <button >Submit</button>
 
-        </form>
+        <label className="font-semibold block mb-2">Enter your Password </label>
+        <input type ="password" required placeholder="Enter Your Password" name="password" {...register("password")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-2 "/>
+        <p>{errors.password?.message}</p>
+        <label className="font-semibold block mb-2">Enter Phone Number</label>
+        <input type ="number" required placeholder="Enter Your number" name="number" {...register("number")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-7"/>
+        <p>{errors.number?.message}</p>
+        <button className="font-semibold w-full border rounded-lg bg-red-200">Submit</button>
         </div>
+        </form>
+
+        </div>
+
     )
 }export default Register;

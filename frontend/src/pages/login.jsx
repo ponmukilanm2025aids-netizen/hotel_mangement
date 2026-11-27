@@ -1,23 +1,28 @@
 import {useState} from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 function Login(){
     //const[email,setEmail]= useState("");
     //const [password,setPassword]= useState("");
+    const location=useLocation();
     const navigate=useNavigate();
-    const[formdata,setFormdata]=useState({
+    const[logindata,setLogindata]=useState({
         email:"",
         password:""
     })
     function handleChange(e){
         e.preventDefault();
-        setFormdata({...formdata,[e.target.name]:e.target.value})
+        setLogindata({...logindata,[e.target.name]:e.target.value})
 
     }
     const handleSubmit=(Event)=>{
         Event.preventDefault();
-        console.log("login",formdata)
-        alert("login succesfully")
-        navigate("/dashboard",{state:formdata})
+        const registerdata=location.state;
+       if(registerdata.email===logindata.email&&registerdata.password===logindata.password){
+         console.log("If works")
+         navigate("/dashboard",{state:logindata})
+       }else{
+        console.log("Invalid")
+       }
       }
     return(
         <div className="flex justify-center items-center">
