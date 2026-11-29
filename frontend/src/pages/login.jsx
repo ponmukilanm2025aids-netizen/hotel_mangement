@@ -19,35 +19,29 @@ function Login(){
         const registerdata=location.state;
        if(registerdata.email===logindata.email&&registerdata.password===logindata.password){
          console.log("If works")
-         navigate("/dashboard",{state:logindata})
+         navigate("/home",{state:logindata})
        }else{
         console.log("Invalid")
        }
       }
     return(
-        <div className="flex justify-center items-center">
-        <div>
-            <h1>StayEase</h1>
-            <br></br>
-            <h2>Welcome Back!</h2>
-            <br></br>
-            <p>Login to your account</p>
-            <br></br>
-        <form onSubmit={handleSubmit}>
+        <div className="min-h-screen flex items-center justify-center bg-pink-300">
 
-        <label>Email Address </label>
-        <input type="email" required placeholder="Enter Your Email" name="email"onChange={handleChange}  />
-        <br></br>
-        <br></br>
-        <label>Password </label>
-        <input type ="password" required placeholder="Enter Your Password" name="password" onChange={handleChange}/>
-        <br></br>
-        <br></br>
-        <button >Submit</button>
+        <form onSubmit={handleSubmit}>
+          <div className="bg-orange-400 rounded-xl  w-full shadow-lg p-6">
+            <h1 className="text-center font-bold text-xl mb-3 ">StayEase</h1>
+            <h2 className="text-center text-sm mb-3">Welcome Back!</h2>
+            <p className="text-center text-sm mb-3">Login to your account</p>
+        <label className="block text-center font-semibold mb-2">Email Address </label>
+        <input type="email" required placeholder="Enter Your Email" name="email"onChange={handleChange} className="block border px-5 py-1 rounded-lg mb-3" />
+        <label className="block text-center font-semibold mb-2 ">Password </label>
+        <input type ="password" required placeholder="Enter Your Password" name="password" onChange={handleChange} className="border border-gray-700 rounded-lg px-5 py-1 mb-5"/>
+        <button className="block w-full border rounded-lg bg-lime-500">Submit</button>
+        </div>
 
         </form>
         </div>
-       </div>
+
     )
 }
 export default Login
