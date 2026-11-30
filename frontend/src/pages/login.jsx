@@ -1,5 +1,6 @@
 import {useState} from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import API from "../componenets/formschema/api";
 function Login(){
     //const[email,setEmail]= useState("");
     //const [password,setPassword]= useState("");
@@ -14,16 +15,20 @@ function Login(){
         setLogindata({...logindata,[e.target.name]:e.target.value})
 
     }
-    const handleSubmit=(Event)=>{
+    const handleSubmit=async(Event)=>{
         Event.preventDefault();
-        const registerdata=location.state;
-       if(registerdata.email===logindata.email&&registerdata.password===logindata.password){
-         console.log("If works")
-         navigate("/home",{state:logindata})
-       }else{
-        console.log("Invalid")
-       }
+        try{
+      const response=await API.post("/api/users/login",logindata)
+      if(response.data.success===true){
+        alert("login succes")
+        navigate("/home",{state:response.data.user})
       }
+
+    }catch(error){
+           console.log(error.response.data)
+      }
+      }
+
     return(
         <div className="min-h-screen flex items-center justify-center bg-pink-300">
 
