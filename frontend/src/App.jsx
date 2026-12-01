@@ -8,6 +8,9 @@ import Hoteldetails from "./pages/hoteldetails"
 import Mybooking from "./pages/mybooking"
 import Payement from "./pages/payment"
 import Profile from "./pages/profile"
+import Admin from "./pages/admin/adminlayout"
+import Admindashboard from "./pages/admin/admindashboard"
+import Adminlogin from "./pages/admin/adminlogin"
 function App(){
   return(
    <BrowserRouter>
@@ -21,6 +24,11 @@ function App(){
    <Route path="/mybookings" element={<Mybooking/>}/>
    <Route path="/payment" element={<Payement/>}/>
    <Route path="/profile" element={<Profile/>}/>
+   <Route path="/adminlayout" element={<Admin/>}>
+   <Route path="admindashboard" element={<Admindashboard/>}/>
+   <Route path="adminlogin" element={<Adminlogin/>}/>
+   </Route>
+
    </Routes>
    </BrowserRouter>
   )}

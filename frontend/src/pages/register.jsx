@@ -1,4 +1,4 @@
-import { data, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import { registerschema } from "../componenets/formschema/registerschema";
 import{ useForm } from "react-hook-form";
 import{zodResolver} from "@hookform/resolvers/zod";
@@ -43,7 +43,7 @@ function Register(){
         <input type ="password" required placeholder="Enter Your Password" name="password" {...register("password")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-2 "/>
         <p>{errors.password?.message}</p>
         <label className="font-semibold block mb-2">Enter Phone Number</label>
-        <input type ="number" required placeholder="Enter Your number" name="number" {...register("number")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-7"/>
+        <input type ="String" required placeholder="Enter Your number" name="number" {...register("number")} className="w-full border border-gray-700 rounded-lg px-3 py-2 mb-7"/>
         <p>{errors.number?.message}</p>
         <button className="font-semibold w-full border rounded-lg bg-red-200">Submit</button>
         </div>
