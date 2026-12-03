@@ -1,6 +1,7 @@
 import {useState} from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../componenets/formschema/api";
+import {jwtDecode} from "jwt-decode"
 function Login(){
     //const[email,setEmail]= useState("");
     //const [password,setPassword]= useState("");
@@ -18,18 +19,23 @@ function Login(){
     const handleSubmit=async(Event)=>{
         Event.preventDefault();
         try{
-      const response=await API.post("/api/users/login",logindata)
+      const response=await API.post("/api/auth/login",logindata)
       if(response.data.success===true){
          localStorage.setItem("token",response.data.token)
+         const decode=jwtDecode(response.data.token)
+         if(decode.role === "admin"){
         alert("login succes")
+        navigate("/adminlayout/admindashboard",{state:response.data.user})}
+         else{
+                    alert("login succes")
         navigate("/home",{state:response.data.user})
       }
-
+    }
     }catch(error){
            console.log(error.response.data)
       }
-      }
 
+    }
     return(
         <div className="min-h-screen flex items-center justify-center bg-pink-300">
 

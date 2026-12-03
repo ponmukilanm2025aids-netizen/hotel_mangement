@@ -23,6 +23,10 @@ const userSchema = new mongoose.Schema({
         required:true,
         unique:true,
         min:[10,"phone number must be 10 number"]
+    },
+    role:{
+        type:String,
+        default:"user"
     }
 })
 module.exports=mongoose.model("User",userSchema);
