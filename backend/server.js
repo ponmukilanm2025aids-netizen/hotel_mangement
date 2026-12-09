@@ -11,7 +11,8 @@ const error=require("./middleware/errorhandlingmiddleware")
 const limiter=require("./middleware/ratelimitingmiddleware")
 const app=express()
 const allowedorigins=[
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "https://hotel-mangement-ashen.vercel.app"
 ]
 const corsOption={
     origin:function(origin,callback){
